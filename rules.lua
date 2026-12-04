@@ -55,16 +55,11 @@ hl.window_rule({
 })
 
 hl.window_rule({
-	name = "browser-pip",
-	match = {
-		class = "^(waterfox|firefox|app.zen_browser.zen)",
-		title = "Picture-in-Picture",
-	},
+	match = { title = "^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)$" },
 	float = true,
+	keep_aspect_ratio = true,
+	size = { "max(monitor_w, monitor_h)*0.25", "min(monitor_w, monitor_h)*0.25" },
 	pin = true,
-	move = { "monitor_w - window_w - 10", "monitor_h - window_h - 10" },
-	size = { 563, 317 },
-	dim_around = false,
 })
 
 hl.window_rule({
@@ -149,58 +144,22 @@ hl.window_rule({
 	idle_inhibit = "fullscreen",
 })
 
--- MASTER DUEL START
-hl.window_rule({
-	name = "untapped-floating-window",
-	match = { class = "steam_app_1449850", title = "^(.*Untapped.gg Overlay.*)$" },
-	no_blur = true,
-})
-
 hl.window_rule({
 	name = "masterduel",
 	match = { class = "steam_app_1449850", title = "masterduel" },
 	render_unfocused = true,
 })
 
--- hl.window_rule({
--- 	name = "masterduel",
--- 	match = { class = "steam_app_1449850", title = "masterduel" },
--- 	float = true,
--- 	stay_focused = false,
--- 	center = true,
--- })
-
--- -- OVERLAY THAT ONLY WORKS ABOVE THE GAME WINDOW
--- hl.window_rule({
--- 	name = "untapped-floating-window",
--- 	match = { class = "steam_app_1449850", title = "^(.*Untapped.gg Overlay.*)$" },
--- 	float = true,
--- 	pin = true,
--- 	stay_focused = true,
--- 	no_blur = true,
--- 	allows_input = true,
--- })
-
--- hl.on("workspace.active", function(ws)
--- 	local game = hl.get_window("title:masterduel")
--- 	local overlay = hl.get_window("title:^(.*Untapped.gg Overlay.*)$")
-
--- 	if game ~= nil and overlay ~= nil then
--- 		if game.workspace.id == ws.id then
--- 			if overlay.pinned == false then
--- 				hl.dispatch(hl.dsp.window.pin({ window = overlay }))
--- 			end
-
--- 			hl.dispatch(hl.dsp.window.set_prop({ prop = "allows_input", value = "1", window = overlay }))
--- 		else
--- 			if overlay.pinned == true then
--- 				hl.dispatch(hl.dsp.window.pin({ window = overlay }))
--- 			end
--- 			hl.dispatch(hl.dsp.window.move({ window = overlay, workspace = game.workspace, follow = false }))
-
--- 			hl.dispatch(hl.dsp.window.set_prop({ prop = "allows_input", value = "0", window = overlay }))
--- 		end
--- 	end
--- end)
-
--- MASTER DUEL END
+-- Fix some dragging issues with XWayland
+hl.window_rule({
+    name  = "fix-xwayland-drags",
+    match = {
+        class      = "^$",
+        title      = "^$",
+        xwayland   = true,
+        float      = true,
+        fullscreen = false,
+        pin        = false,
+    },
+    no_focus = true,
+})

@@ -4,75 +4,58 @@
 
 -- Refer to https://wiki.hypr.land/Configuring/Basics/Variables/
 hl.config({
-	general = {
-		gaps_in = 5,
-		gaps_out = 10,
-
-		border_size = 2,
-
-		col = {
-			active_border = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
-			inactive_border = "rgba(595959aa)",
-		},
-
-		-- Set to true to enable resizing windows by clicking and dragging on borders and gaps
-		resize_on_border = false,
-
-		-- Please see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Tearing/ before you turn this on
-		allow_tearing = false,
-
-		layout = "dwindle",
-	},
-
-	decoration = {
-		rounding = 10,
-		rounding_power = 2,
-
-		-- Change transparency of focused and unfocused windows
-		active_opacity = 1.0,
-		inactive_opacity = 1.0,
-
-		shadow = {
-			enabled = true,
-			range = 4,
-			render_power = 3,
-			color = 0xee1a1a1a,
-		},
-
-		blur = {
-			enabled = true,
-			size = 3,
-			passes = 1,
-			vibrancy = 0.1696,
-		},
-	},
-
-	animations = {
-		enabled = true,
-	},
-
-	group = {
-		col = {
-			border_active = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
-			border_inactive = "rgba(595959aa)",
-		},
-		groupbar = {
-			col = { active = "rgb(131313)", inactive = "rgba(255, 255, 255, 0.24)" },
+    general = {
+        gaps_in = 3,
+        gaps_out = 8,
+        border_size = 2,
+        extend_border_grab_area = 10,
+        resize_on_border = true,
+        col = {
+            active_border = {
+                colors = { CachyLGreen, CachyDGreen },
+                angle = 45,
+            },
+            inactive_border = CachyGray,
+        },
+    },
+    group = {
+        col = {
+            border_active = CachyLBlue,
+            border_inactive = CachyGray,
+            border_locked_active = CachyDBlue,
+            border_locked_inactive = CachyGray,
+        },
+        groupbar = {
+            col = {
+                active = CachyLGreen,
+                inactive = CachyGray,
+                locked_active = CachyDBlue,
+                locked_inactive = CachyGray,
+            },
 			height = 18,
 			keep_upper_gap = false,
 			gradients = true,
 			font_size = 12,
 			font_weight_active = "bold",
 			font_weight_inactive = "bold",
-			text_color = "rgb(dddddd)",
-			text_color_inactive = "rgb(131313)",
 			gradient_rounding = 5,
-			gradient_round_only_edges = false,
 			indicator_height = 0,
-			blur = true,
-		},
-	},
-
+			text_color = "rgb(131313)",
+			text_color_inactive = "rgb(131313)",
+        },
+    },
+    decoration = {
+        dim_special = 0.3,
+        rounding = 10,
+        active_opacity = 0.95,
+        inactive_opacity = 0.85,
+        fullscreen_opacity = 1,
+        blur = {
+            size = 5,
+            passes = 4,
+            special = true,
+        },
+    },
 	render = {
 		cm_auto_hdr = 1
 	}
@@ -84,27 +67,18 @@ hl.curve("easeInOutCubic", { type = "bezier", points = { { 0.65, 0.05 }, { 0.36,
 hl.curve("linear", { type = "bezier", points = { { 0, 0 }, { 1, 1 } } })
 hl.curve("almostLinear", { type = "bezier", points = { { 0.5, 0.5 }, { 0.75, 1 } } })
 hl.curve("quick", { type = "bezier", points = { { 0.15, 0 }, { 0.1, 1 } } })
+hl.curve("overshoot", { type = "bezier", points = { { 0.5, 0.9 }, { 0.1, 1.1 } } })
 
 -- Default springs
--- hl.curve("easy", { type = "spring", mass = 1, stiffness = 71.2633, dampening = 15.8273644 })
+hl.curve("easy", { type = "spring", mass = 1, stiffness = 500, dampening = 35 })
+hl.curve("rubber", { type = "spring", mass = 1, stiffness = 200, dampening = 15 })
 
--- hl.animation({ leaf = "global", enabled = true, speed = 10, bezier = "default" })
--- hl.animation({ leaf = "border", enabled = true, speed = 5.39, bezier = "easeOutQuint" })
--- hl.animation({ leaf = "windows", enabled = true, speed = 4.79, spring = "easy" })
--- hl.animation({ leaf = "windowsIn", enabled = true, speed = 4.1, spring = "easy", style = "popin 87%" })
--- hl.animation({ leaf = "windowsOut", enabled = true, speed = 1.49, bezier = "linear", style = "popin 87%" })
--- hl.animation({ leaf = "fadeIn", enabled = true, speed = 1.73, bezier = "almostLinear" })
--- hl.animation({ leaf = "fadeOut", enabled = true, speed = 1.46, bezier = "almostLinear" })
--- hl.animation({ leaf = "fade", enabled = true, speed = 3.03, bezier = "quick" })
--- hl.animation({ leaf = "layers", enabled = true, speed = 3.81, bezier = "easeOutQuint" })
--- hl.animation({ leaf = "layersIn", enabled = true, speed = 4, bezier = "easeOutQuint", style = "fade" })
--- hl.animation({ leaf = "layersOut", enabled = true, speed = 1.5, bezier = "linear", style = "fade" })
--- hl.animation({ leaf = "fadeLayersIn", enabled = true, speed = 1.79, bezier = "almostLinear" })
--- hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 1.39, bezier = "almostLinear" })
--- hl.animation({ leaf = "workspaces", enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
--- hl.animation({ leaf = "workspacesIn", enabled = true, speed = 1.21, bezier = "almostLinear", style = "fade" })
--- hl.animation({ leaf = "workspacesOut", enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
--- hl.animation({ leaf = "zoomFactor", enabled = true, speed = 7, bezier = "quick" })
+-- Animations
+hl.animation({ leaf = "global", enabled = true, speed = 3, bezier = "quick" })
+hl.animation({ leaf = "windows", enabled = true, speed = 3, spring = "easy", style = "slide" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 5, bezier = "quick", style = "slide" })
+hl.animation({ leaf = "specialWorkspaceIn", enabled = true, speed = 2, bezier = "quick", style = "slide top" })
+hl.animation({ leaf = "specialWorkspaceOut", enabled = true, speed = 2, bezier = "quick", style = "slide bottom" })
 
 -- Ref https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
 -- "Smart gaps" / "No gaps when only"
@@ -150,8 +124,27 @@ hl.config({
 ----------------
 
 hl.config({
-	misc = {
+    ecosystem = {
+        no_update_news = true,
+        no_donation_nag = true,
+    },
+    misc = {
 		force_default_wallpaper = -1,
 		disable_hyprland_logo = true,
-	},
+        col = {
+            splash = CachyLGreen,
+        },
+        middle_click_paste = false,
+        enable_swallow = true,
+        swallow_regex = "(kitty|ghostty|[Kk]onsole|Alacritty|gnome-terminal|xfce[0-9]?-terminal)",
+        vrr = 3,
+    },
+    render = {
+        direct_scanout = 2,
+        -- Use the option below if you find games constantly black screening for a couple seconds whenever direct scanout enables/disables
+        -- non_shader_cm = 0,
+    },
+    xwayland = {
+        force_zero_scaling = true
+    },
 })

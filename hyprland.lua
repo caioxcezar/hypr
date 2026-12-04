@@ -4,6 +4,7 @@
 
 require("functions")
 require("variables")
+require("colors")
 require("monitors")
 require("autostart")
 require("permissions")

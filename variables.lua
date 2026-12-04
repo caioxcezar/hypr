@@ -4,7 +4,7 @@
 
 -- Set programs that you use
 Terminal = "foot"
-FileManager = "thunar"
+FileManager = "nemo"
 Menu = "noctalia msg panel-toggle launcher"
 
 local vga = string.lower(RunCommand("lspci | grep -i 'vga\\|3d\\|display'"))
@@ -20,12 +20,12 @@ AMD = string.find(vga, "amd")
 -- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Environment-variables/
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
-hl.env("HYPRCURSOR_THEME", "bloom")
+hl.env("HYPRCURSOR_THEME", "Capitaine Cursors")
 hl.env("GDK_BACKEND", "wayland,x11")
 
 hl.env("GTK_THEME", "adw-gtk3-dark:dark")
 hl.env("GTK_ICON_THEME", "Papirus-Dark")
-hl.env("XCURSOR_THEME", "bloom")
+hl.env("XCURSOR_THEME", "Capitaine Cursors")
 hl.env("XCURSOR_SIZE", "24")
 
 hl.env("PROTON_ENABLE_WAYLAND", "1")
