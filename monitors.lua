@@ -26,7 +26,7 @@ elseif HOSTNAME == "B450M" then
 		scale = "1",
 		bitdepth = 10,
 		supports_hdr = 1,
-		vrr = 1,
+		vrr = 3,
 		cm = "srgb",
 		supports_wide_color = 1,
 		sdr_max_luminance = 80,

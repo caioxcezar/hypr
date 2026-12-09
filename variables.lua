@@ -26,11 +26,10 @@ hl.env("GDK_BACKEND", "wayland,x11")
 hl.env("GTK_THEME", "adw-gtk3-dark:dark")
 hl.env("GTK_ICON_THEME", "Papirus-Dark")
 hl.env("XCURSOR_THEME", "Capitaine Cursors")
-hl.env("XCURSOR_SIZE", "24")
 
-hl.env("PROTON_ENABLE_WAYLAND", "1")
+-- hl.env("PROTON_ENABLE_WAYLAND", "1")
+-- hl.env("PROTON_ENABLE_HDR", "1")
 hl.env("PROTON_USE_NTSYNC", "1")
-hl.env("PROTON_ENABLE_HDR", "1")
 hl.env("WAYLANDDRV_PRIMARY_MONITOR", "DP-3")
 
 hl.env("QT_AUTO_SCREEN_SCALE_FACTOR", "1")
@@ -45,4 +44,7 @@ if NVIDIA then
 	hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
 	hl.env("PROTON_ENABLE_NVAPI", "1")
 	hl.env("PROTON_DLSS_UPGRADE", "1")
+	hl.env("__GL_SHADER_DISK_CACHE", "1")
+	hl.env("__GL_SHADER_DISK_CACHE_SIZE", "10737418240")
+	hl.env("__GL_SHADER_DISK_CACHE_SKIP_CLEANUP", "1")
 end
